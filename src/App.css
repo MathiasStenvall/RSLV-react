@@ -91,8 +91,10 @@ body.light .layout-container {
 }
 
 h1, h2, h3 {
+  position: relative;
   font-family: "Archivo Black", sans-serif;
   font-weight: bold;
+  z-index: 1;
 }
 
 p {
@@ -133,7 +135,6 @@ button:hover, button:target {
 }
 
 .menu-container {
-  display: flex;
   position: sticky;
   top: 0;
   background: linear-gradient(to bottom,
@@ -154,7 +155,7 @@ button:hover, button:target {
   transform: skew(-12deg);
 }
 
-.menu-right {
+.menu-right { 
   padding-right: 40px;
   display: flex;
   justify-content: space-between;
