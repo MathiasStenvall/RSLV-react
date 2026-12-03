@@ -3,7 +3,6 @@ import Muscular from '../assets/Muscular.png'
 import Muscular2 from '../assets/Muscular2.png'
 
 function Welcome(){
-
     const { theme } = useTheme();
 
     return (
