@@ -2,12 +2,14 @@ import { useEffect, useState } from "react";
 import { useOutletContext } from "react-router";
 
 function Exercises() {
+    const BASE_URL = import.meta.env.VITE_API_URL;
+
     const {selectedExercise, setSelectedExercise} = useOutletContext()
     const [exercises, setExercises] = useState([])
     const [page, setPage] = useState(1)
 
     useEffect(() => {
-        fetch(`https://rslv.mstenvall.dk/api/v1/exercise?page=${page}`)
+        fetch(BASE_URL+`/exercise?page=${page}`)
         .then(response => {
             if (!response.ok) {
                 throw new Error("Failed to fetch exercises from API")
