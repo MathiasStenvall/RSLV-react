@@ -1,4 +1,6 @@
 import { useTheme } from "../ThemeContext";
+import Muscular from '.../assets/Muscular.png'
+import Muscular2 from '.../assets/Muscular.png'
 
 function Welcome(){
 
@@ -8,7 +10,7 @@ function Welcome(){
         <div className="home-container">
             <h1 className="white">TRAIN SMARTER</h1>
             <h1 className="gold">BE STRONGER</h1>
-            <img src={theme=== "dark" ? "src/assets/Muscular.png" : "src/assets/Muscular2.png"} className="hero-image"></img>
+            <img src={theme=== "dark" ? Muscular : Muscular2} className="hero-image" alt="Muscular back"></img>
             <p>Welcome to RSLV, an API to find your next training exercises.
                 <br /><br />
                 Wether you are an experienced trainer or a complete begginner, RSLV 
