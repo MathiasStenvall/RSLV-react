@@ -37,6 +37,7 @@ jobs:
         uses: webfactory/ssh-agent@v0.10.0
         with:
           ssh-private-key: ${{ secrets.DO_SSH_KEY }} # The SSH private key stored in GitHub secrets.
+          ssh-passphrase: ${{ secrets.DO_SSH_PASSPHRASE }}
 
       - name: Sync files to DigitalOcean Droplet using rsync
         env:
