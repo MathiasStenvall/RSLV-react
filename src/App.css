@@ -173,6 +173,7 @@ button:hover, button:target {
 .home-container {
   position: relative;
   width: 60%;
+  margin-top: 150px;
   text-align: left;
   padding: 0 40px;
 }
@@ -185,6 +186,14 @@ button:hover, button:target {
   z-index: 0;
   filter: brightness(80%);
   object-fit: contain;
+}
+
+.stats-container {
+  position: relative;
+  width: 60%;
+  margin-top: 50px;
+  text-align: left;
+  padding: 0 40px;
 }
 
 .selected-exercise {

@@ -10,7 +10,7 @@ function Welcome(){
             <div className="home-container">
                 <h1 className="white">TRAIN SMARTER</h1>
                 <h1 className="gold">BE STRONGER</h1>
-                    <p>Welcome to RSLV, an API to find your next training exercises.
+                <p>Welcome to RSLV, an API to find your next training exercises.
                     <br /><br />
                     Wether you are an experienced trainer or a complete begginner, RSLV 
                     will give you inspiration for your next workout. <br />

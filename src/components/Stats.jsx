@@ -20,7 +20,7 @@ function Stats(){
     }
 
     return (
-        <div className="home-container">
+        <div className="stats-container">
             <h1 className="white">STATS</h1>
             <p>These are the stats for the RSLV API, which include the amount of exercises we offer,
                 different equipments used, body parts we focus on, as well as
