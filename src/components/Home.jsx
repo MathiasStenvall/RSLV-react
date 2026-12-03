@@ -1,6 +1,6 @@
 import { useTheme } from "../ThemeContext";
-import Muscular from '.../assets/Muscular.png'
-import Muscular2 from '.../assets/Muscular.png'
+import Muscular from '../assets/Muscular.png'
+import Muscular2 from '../assets/Muscular.png'
 
 function Welcome(){
 
