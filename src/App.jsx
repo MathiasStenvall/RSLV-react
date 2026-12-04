@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router'
 import './App.css'
-import Layout from './pages/Layout'
+import Layout from './pages/layout/Layout'
 import Exercises from './components/exercises/Exercises'
 import Stats from './components/stats/Stats'
 import Home from './components/home/Home'

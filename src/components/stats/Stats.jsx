@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Counter from "../counter/Counter";
+import styles from './Stats.module.css'
 
 
 function Stats(){
@@ -13,22 +14,22 @@ function Stats(){
 
     if (!stats){
         return (
-            <div className="home-container">
+            <div className={styles.statsContainer}>
                 <p>Loading...</p>
             </div>
         )
     }
 
     return (
-        <div className="stats-container">
+        <div className={styles.statsContainer}>
             <h1 className="white">STATS</h1>
             <p>These are the stats for the RSLV API, which include the amount of exercises we offer,
                 different equipments used, body parts we focus on, as well as
                 the specific muscles being targeted.
             </p>
             <br></br>
-            <div class="stats-table-container">
-                <table class="stats-table">
+            <div class={styles.statsTableContainer}>
+                <table class={styles.statsTable}>
                     <thead>
                         <tr>
                             <th>Exercises</th>

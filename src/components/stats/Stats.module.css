@@ -1,0 +1,23 @@
+.statsContainer {
+  position: relative;
+  width: 60%;
+  margin-top: 50px;
+  text-align: left;
+  padding: 0 40px;
+}
+
+.statsTableContainer {
+  display: flex;
+  justify-content: center;
+  color: var(--text-color);
+}
+
+.statsTable {
+  border-spacing: 0;
+  border: var(--gold-color) 1px solid;
+}
+
+.statsTable td, th {
+  padding: 10px;
+  border: var(--gold-color) 1px solid;
+}
