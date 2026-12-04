@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Counter from "./Counter";
+import Counter from "../counter/Counter";
 
 
 function Stats(){

@@ -1,6 +1,6 @@
 import { Outlet } from "react-router";
 import { useState } from "react";
-import Menu from "./Menu";
+import Menu from "../components/menu/Menu";
 
 function Layout () {
   const [selectedExercise, setSelectedExercise] = useState(null)
