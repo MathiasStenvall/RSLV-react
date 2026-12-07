@@ -83,6 +83,7 @@ button {
   border-radius: 5px;
   border: var(--gold-color) 1px solid;
   color: var(--gold-color);
+  backdrop-filter: blur(8px);
 }
 
 button:hover, button:target {

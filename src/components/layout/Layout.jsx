@@ -1,6 +1,6 @@
 import { Outlet } from "react-router";
 import { useState } from "react";
-import Menu from "../../components/menu/Menu";
+import Menu from "../menu/Menu";
 import styles from './Layout.module.css'
 
 function Layout () {

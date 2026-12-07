@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Counter from "../counter/Counter";
+import Counter from "../../components/counter/Counter";
 import styles from './Stats.module.css'
 
 
@@ -28,8 +28,8 @@ function Stats(){
                 the specific muscles being targeted.
             </p>
             <br></br>
-            <div class={styles.statsTableContainer}>
-                <table class={styles.statsTable}>
+            <div className={styles.statsTableContainer}>
+                <table className={styles.statsTable}>
                     <thead>
                         <tr>
                             <th>Exercises</th>

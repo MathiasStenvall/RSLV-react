@@ -1,9 +1,9 @@
 import { BrowserRouter, Routes, Route } from 'react-router'
 import './App.css'
-import Layout from './pages/layout/Layout'
-import Exercises from './components/exercises/Exercises'
-import Stats from './components/stats/Stats'
-import Home from './components/home/Home'
+import Layout from './components/layout/Layout'
+import Exercises from './pages/exercises/Exercises'
+import Stats from './pages/stats/Stats'
+import Home from './pages/home/Home'
 
 function App() {
 
