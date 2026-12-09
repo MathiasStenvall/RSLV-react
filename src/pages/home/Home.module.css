@@ -1,6 +1,6 @@
 .heroSection {
   position: relative;
-  height: 100vh;
+  min-height: 100vh;
   margin-top: -100px;
   overflow: hidden;
 }
@@ -11,6 +11,12 @@
   margin-top: 150px;
   text-align: left;
   padding: 0 40px;
+}
+
+.homeContainer p {
+  padding: 20px;
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
 }
 
 .heroImage {
