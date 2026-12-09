@@ -1,0 +1,34 @@
+.burgerMenu {
+    align-self: center;
+    padding-right: 40px;
+    position: relative;
+    display: none;
+}
+
+.burgerButton {
+    width: 60px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.burgerLinks {
+    position: absolute;
+    top: 100%;
+    right: 40%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    z-index: 20;
+    border: 1px solid var(--gold-color);
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+}
+
+@media (max-width: 1024px){
+    .burgerMenu {
+        display: block;
+    }
+}

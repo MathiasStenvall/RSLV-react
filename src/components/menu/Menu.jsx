@@ -1,20 +1,28 @@
 import { Link } from "react-router";
-import ThemeToggle from "../ThemeToggle";
+import ThemeToggle from "../ThemeToggle/ThemeToggle";
 import styles from './Menu.module.css'
+import BurgerMenu from "../burgerMenu/BurgerMenu";
 
 function Menu({setSelectedExercise}) {
+
+    const navLinks = [
+        {name: "Home", href:"/"},
+        {name: "Exercises", href:"/exercises", onClick: () => setSelectedExercise(null)},
+        {name: "Stats", href:"/stats"},
+        {name: "Login", href:"/login"},
+        {name: "Register", href:"/register"}
+    ]
   
     return (
         <div className={styles.menuContainer}>
             <Link className={`${styles.rslv} gold`} to={"/"}>RSLV</Link>
             <div className={styles.menuRight}>
-                <Link to={"/"}>Home</Link>
-                <Link to={"/exercises"} onClick={() => setSelectedExercise(null)}>Exercises</Link>
-                <Link to={"/stats"}>Stats</Link>
                 <ThemeToggle></ThemeToggle>
-                <button>Login</button>
-                <button>Register</button>
+                {navLinks.map((link) => (
+                    <Link key={link.name} to={link.href} onClick={link.onClick}>{link.name}</Link>
+                ))}
             </div>
+            <BurgerMenu links={navLinks} />
         </div>
     )
 }
