@@ -28,3 +28,9 @@
   filter: brightness(80%);
   object-fit: contain;
 }
+
+@media (max-width: 768px){
+  .homeContainer {
+    width: 100%;
+  }
+}
