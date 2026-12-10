@@ -51,14 +51,14 @@ function Exercises() {
                 <div>
                     <h1 className="white">Exercises</h1>
                     <form className={styles.form} onSubmit={findExercise}>
-                        <button type="button" onClick={() => {setPage(page - 1); setPageInput("")}} disabled={page === 1}>Previous</button>
+                        <button type="button" onClick={() => {setPage(page - 1); setPageInput("")}} disabled={page === 1}>&lt; Previous</button>
                         <button type="button" onClick={() => {
                             setPage(1)
                             setPageInput("")}}>Reset</button>
                         <input className={styles.pagination} type="number" min={1} placeholder={page} value={pageInput}
                             onChange={i => setPageInput(i.target.value)}/>
                         <button type="submit">Find</button>
-                        <button type="button" onClick={() => {setPage(page + 1); setPageInput("")}}>Next</button>
+                        <button type="button" onClick={() => {setPage(page + 1); setPageInput("")}}>Next &gt;</button>
                     </form>
                     <br />
                     <hr />
