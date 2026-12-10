@@ -1,6 +1,7 @@
 import { useTheme } from "../../ThemeContext";
 import Muscular from '../../assets/Muscular.png'
 import Muscular2 from '../../assets/Muscular2.png'
+import TrailerCards from "../../components/trailerCards/TrailerCards";
 import styles from './Home.module.css'
 
 function Welcome(){
@@ -20,6 +21,7 @@ function Welcome(){
                     how it shall be performed, and a short gif displaying the proper technique.
                 </p>
             </div>
+            <TrailerCards/>
             <img src={theme=== "dark" ? Muscular : Muscular2} className={styles.heroImage} alt="Muscular back"></img>
         </div>
     )
