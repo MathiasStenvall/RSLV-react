@@ -86,6 +86,7 @@ button {
   border: var(--gold-color) 1px solid;
   color: var(--gold-color);
   backdrop-filter: blur(8px);
+  font-size: 1em;
 }
 
 button:hover, button:target {

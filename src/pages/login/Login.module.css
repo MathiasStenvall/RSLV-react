@@ -4,6 +4,7 @@
     align-items: center;  
     width: clamp(300px, 80%, 400px);
     margin: 0 auto;
+    backdrop-filter: blur(8px);
 }
 
 .loginContainer form {
