@@ -3,15 +3,26 @@ import ThemeToggle from "../ThemeToggle/ThemeToggle";
 import styles from './Menu.module.css'
 import BurgerMenu from "../burgerMenu/BurgerMenu";
 
-function Menu({setSelectedExercise}) {
+function Menu({setSelectedExercise, isLoggedIn, submitLogout}) {
 
     const navLinks = [
         {name: "Home", href:"/"},
         {name: "Exercises", href:"/exercises", onClick: () => setSelectedExercise(null)},
         {name: "Stats", href:"/stats"},
-        {name: "Login", href:"/login"},
-        {name: "Register", href:"/register"}
-    ]
+    ];
+
+    if(isLoggedIn){
+        navLinks.push({
+            name: "Logout",
+            href: "/",
+            onClick: submitLogout
+        });
+    } else {
+        navLinks.push(
+            {name: "Login", href:"/login"},
+            {name: "Register", href:"/register"}
+        );
+    }
   
     return (
         <div className={styles.menuContainer}>

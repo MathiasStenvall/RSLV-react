@@ -1,14 +1,15 @@
 import { useState } from "react";
 import styles from "./Login.module.css"
-import { useNavigate } from "react-router";
+import { useNavigate, useOutletContext } from "react-router";
 import Error from "../../components/error/Error"
 
 function Login(){
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
     const [error, setError] = useState(null)
-
+   
     const navigate = useNavigate();
+    const { setIsLoggedIn } = useOutletContext()
 
     async function handleLogin(e){
         e.preventDefault();
@@ -36,6 +37,7 @@ function Login(){
             }
 
             localStorage.setItem("token", data.token)
+            setIsLoggedIn(true)
             navigate("/");
 
         } catch (err){

@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router";
+import { useNavigate, useOutletContext } from "react-router";
 import styles from "./Register.module.css"
 import { useState } from "react";
 import Error from "../../components/error/Error"
@@ -16,6 +16,7 @@ function Register(){
     const [currentWeight, setCurrentWeight] = useState("");
 
     const [error, setError] = useState(null);
+    const { setIsLoggedIn } = useOutletContext();
 
     async function submitRegistration(e){
         e.preventDefault();
@@ -71,6 +72,7 @@ function Register(){
             }
 
             localStorage.setItem("token", loginData.token);
+            setIsLoggedIn(true);
             navigate("/");
         } catch (loginErr){
             console.error(loginErr);
