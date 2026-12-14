@@ -48,13 +48,42 @@ function Register(){
                 });
                 return;
             }
+    
+        try {
+            const loginResponse = await fetch("https://rslv.mstenvall.dk/api/v1/login",
+                                            {
+                                                method: "POST",
+                                                headers: {"Content-Type": "application/json"},
+                                            body: JSON.stringify({
+                                                email: email,
+                                                password: password
+                                            })
+                                            }
+                                        );
+            const loginData = await loginResponse.json();
 
-            navigate("/login");
-        } catch (err){
-            console.error(err);
+            if (!loginResponse.ok){
+                setError({
+                    code: loginData.status,
+                    message: "Account created, but login failed, please login manually."
+                });
+                return;
+            }
+
+            localStorage.setItem("token", loginData.token);
+            navigate("/");
+        } catch (loginErr){
+            console.error(loginErr);
             setError({
                 code: "Network error",
-                message: "Unable to reach the server"
+                message: "Account created, but login failed, please login manually."
+            })
+        }
+    } catch (err){
+            console.error(err);
+            setError({
+                code: "Network error.",
+                message: "Unable to reach the server."
             })
         }
     }
@@ -63,7 +92,7 @@ function Register(){
     return (
         <div className={styles.registerContainer}>
             <h1 className="gold">Registration</h1>
-            {error ? (<Error code={error.code} title="Registration failed." message={error.message} />) : null}
+            {error ? (<Error code={error.code} title="Registration/login failed." message={error.message} />) : null}
             <form onSubmit={submitRegistration}>
                 <label htmlFor="name" className="white">Name</label>
                 <input id="name" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" required />

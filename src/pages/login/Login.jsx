@@ -49,6 +49,9 @@ function Login(){
 
     return (
         <div className={styles.loginContainer}>
+             {error ? (
+                <Error code={error.code} title="Login failed" message={error.message} />
+            ) : null }
             <h1 className="gold">Login</h1>
             <form onSubmit={handleLogin}>
                 <label htmlFor="email" className="white">Email</label>
@@ -69,9 +72,6 @@ function Login(){
                 required/>
                 <button type="submit">Login</button>
             </form>
-             {error ? (
-                <Error code={error.code} title="Login failed" message={error.message} />
-            ) : null }
         </div>
     )
 }

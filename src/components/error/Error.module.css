@@ -1,0 +1,11 @@
+.errorPage p {
+    color: black;
+}
+
+.errorPage button {
+    margin-top: 20px;
+}
+
+.errorMessage strong{
+    color: red;
+}

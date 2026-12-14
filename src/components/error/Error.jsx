@@ -8,7 +8,7 @@ const navigate = useNavigate();
         return (
             <div className={styles.errorPage}>
                 <h1 className="gold">{code}</h1>
-                <h2 className="white">{title}</h2>
+                <h2>{title}</h2>
                 <p>{message}</p>
                 <button onClick={() => navigate("/")}>Return home</button>
             </div>
