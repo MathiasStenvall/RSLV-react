@@ -1,0 +1,29 @@
+.loginContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;  
+    width: clamp(300px, 80%, 400px);
+    margin: 0 auto;
+}
+
+.loginContainer form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: var(--gold-color) 1px solid;
+    border-radius: 10px;
+    padding: 20px;
+    font-size: larger;
+    width: 100%;
+}
+
+.loginContainer input {
+    width: 100%;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+
+.loginContainer button {
+    margin-top: 20px;
+    align-self: center;
+}

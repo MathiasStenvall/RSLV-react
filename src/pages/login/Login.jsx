@@ -51,7 +51,7 @@ function Login(){
         <div className={styles.loginContainer}>
             <h1 className="gold">Login</h1>
             <form onSubmit={handleLogin}>
-                <label htmlFor="email">Email</label>
+                <label htmlFor="email" className="white">Email</label>
                 <input 
                 id="email"
                 type="email"
@@ -59,7 +59,7 @@ function Login(){
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required/>
-                <label htmlFor="password">Password</label>
+                <label htmlFor="password" className="white">Password</label>
                 <input 
                 id="password"
                 type="password" 
