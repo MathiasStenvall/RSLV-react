@@ -9,7 +9,7 @@ function Login(){
     const [error, setError] = useState(null)
    
     const navigate = useNavigate();
-    const { setIsLoggedIn } = useOutletContext()
+    const { setIsLoggedIn, setRole } = useOutletContext()
 
     async function handleLogin(e){
         e.preventDefault();
@@ -37,9 +37,13 @@ function Login(){
             }
 
             localStorage.setItem("token", data.token)
-            setIsLoggedIn(true)
-            navigate("/");
 
+            const payload = JSON.parse(atob(data.token.split(".")[1]))
+            setIsLoggedIn(true)
+            setRole(payload.role)
+
+            navigate(payload.role === "ADMIN" ? "/admin" : "/")
+            
         } catch (err){
             console.error(err);
             setError({

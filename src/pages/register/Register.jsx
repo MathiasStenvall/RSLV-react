@@ -16,7 +16,7 @@ function Register(){
     const [currentWeight, setCurrentWeight] = useState("");
 
     const [error, setError] = useState(null);
-    const { setIsLoggedIn } = useOutletContext();
+    const { setIsLoggedIn, setRole } = useOutletContext();
 
     async function submitRegistration(e){
         e.preventDefault();
@@ -72,8 +72,12 @@ function Register(){
             }
 
             localStorage.setItem("token", loginData.token);
+
+            const payload = JSON.parse(atob(loginData.token.split(".")[1]))
             setIsLoggedIn(true);
-            navigate("/");
+            setRole(payload.role)
+
+            navigate(payload.role === "ADMIN" ? "/admin" : "/");
         } catch (loginErr){
             console.error(loginErr);
             setError({

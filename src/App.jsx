@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router'
+import { BrowserRouter, Routes, Route, Navigate, useOutletContext } from 'react-router'
 import './App.css'
 import Layout from './components/layout/Layout'
 import Exercises from './pages/exercises/Exercises'
@@ -8,6 +8,11 @@ import Login from './pages/login/Login'
 import Register from './pages/register/Register'
 import Admin from './pages/admin/Admin'
 import Error from "./components/error/Error"
+
+function AdminRoute(){
+  const { role } = useOutletContext();
+  return role === "ADMIN" ? <Admin /> : <Navigate to="/" replace />
+}
 
 function App() {
 
@@ -21,7 +26,7 @@ function App() {
             <Route path="/stats" element={<Stats />}></Route>
             <Route path='/login' element={<Login />}></Route>
             <Route path='/register' element={<Register />}></Route>
-            <Route path="/admin" element={<Admin />}></Route>
+            <Route path="/admin" element={<AdminRoute />}></Route>
           </Route>
           <Route path='*' element={<Error code={404}
                                             title="Page not found"

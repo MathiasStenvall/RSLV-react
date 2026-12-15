@@ -3,7 +3,7 @@ import ThemeToggle from "../ThemeToggle/ThemeToggle";
 import styles from './Menu.module.css'
 import BurgerMenu from "../burgerMenu/BurgerMenu";
 
-function Menu({setSelectedExercise, isLoggedIn, submitLogout}) {
+function Menu({setSelectedExercise, isLoggedIn, submitLogout, role}) {
 
     const navLinks = [
         {name: "Home", href:"/"},
@@ -12,11 +12,18 @@ function Menu({setSelectedExercise, isLoggedIn, submitLogout}) {
     ];
 
     if(isLoggedIn){
-        navLinks.push({
-            name: "Logout",
-            href: "/",
-            onClick: submitLogout
-        });
+            if (role === "ADMIN"){
+                navLinks.push({
+                    name: "Admin",
+                    href: "/admin"
+                })
+            }
+
+            navLinks.push({
+                name: "Logout",
+                href: "/",
+                onClick: submitLogout
+            })
     } else {
         navLinks.push(
             {name: "Login", href:"/login"},
