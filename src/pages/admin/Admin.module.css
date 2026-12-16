@@ -17,11 +17,47 @@
     backdrop-filter: blur(8px);
 }
 
-.cardContainer h2 {
+h2 {
     font-size: 1.8em;
 }
 
 .cardContainer button {
     align-self: center;
     margin-top: auto;
+}
+
+.formContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    min-width: 200px;
+    max-width: 50%;
+    padding: 20px;
+    margin: 20px auto;
+    border: 1px solid var(--gold-color);
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+}
+
+input, select, textarea {
+    font-size: 1em;
+    align-self: center;
+}
+
+input, select {
+    min-width: 150px;
+    width: 50%;
+    text-align: center;
+}
+
+.formContainer form {
+    display: flex;
+    flex-direction: column;
+}
+
+.formContainer textarea {
+    height: 100px;
+    width: 90%;
+    resize: none;
 }
