@@ -100,32 +100,32 @@ function Register(){
             <h1 className="gold">Registration</h1>
             {error ? (<Error code={error.code} title="Registration/login failed." message={error.message} />) : null}
             <form onSubmit={submitRegistration}>
-                <label htmlFor="name" className="white">Name</label>
-                <input id="name" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" required />
+                <label htmlFor="name" className="white">*Name</label>
+                <input id="name" type="text" value={name} onChange={(e) => setName(e.target.value)} required />
 
-                <label htmlFor="age" className="white">Age</label>
-                <input id="age" type="number" value={age} onChange={(e) => setAge(e.target.value)} placeholder="Age" required />
+                <label htmlFor="age" className="white">*Age</label>
+                <input id="age" type="number" value={age} onChange={(e) => setAge(e.target.value)} required />
 
-                <label htmlFor="email" className="white">Email</label>
-                <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" required />
+                <label htmlFor="email" className="white">*Email</label>
+                <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
 
-                <label htmlFor="password" className="white">Password</label>
-                <input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" required />
+                <label htmlFor="password" className="white">*Password</label>
+                <input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
 
-                <label htmlFor="phoneNumber" className="white">Phone number</label>
-                <input id="phoneNumber" type="tel" value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} placeholder="Phone number" required />
+                <label htmlFor="phoneNumber" className="white">*Phone number</label>
+                <input id="phoneNumber" type="tel" value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} required />
 
-                <label htmlFor="sex" className="white">Gender</label>
+                <label htmlFor="sex" className="white">*Gender</label>
                 <select id="sex" value={sex} onChange={(e) => setSex(e.target.value)} required>
                     <option value="" disabled className={styles.placeholderOption}>Select</option>
                     <option value="MALE">Male</option>
                     <option value="FEMALE">Female</option>
                 </select>
 
-                <label htmlFor="height" className="white">Height</label>
+                <label htmlFor="height" className="white">*Height</label>
                 <input id="height" type="number" value={height} onChange={(e) => setHeight(e.target.value)} placeholder="Height (cm)" required />
 
-                <label htmlFor="currentWeight" className="white">Current weight</label>
+                <label htmlFor="currentWeight" className="white">*Current weight</label>
                 <input id="currentWeight" type="number" step="0.1" value={currentWeight} onChange={(e) => setCurrentWeight(e.target.value)} placeholder="Current weight (kg)" required />
 
                 <button type="submit">Register</button>

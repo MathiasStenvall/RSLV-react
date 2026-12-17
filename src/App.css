@@ -1,6 +1,6 @@
 :root {
   --white-color: rgb(209, 209, 209);
-  --gold-color: goldenrod;
+  --gold-color: rgb(218, 165, 32);
   --black-color: black;
   --text-color: var(--white-color);
   --menu-bg: rgba(0, 0, 0, 0.9);
@@ -16,7 +16,7 @@ body.light {
   --menu-bg: rgba(255, 248, 243, 0.9);
   --card-bg: rgba(255, 255, 255, 0.5);
   --panel-bg: rgba(255, 255, 255, 0.2);
-  --gold-color: #8a6510;
+  --gold-color: rgb(130, 97, 12);
 }
 
 :root:has(body.light) {

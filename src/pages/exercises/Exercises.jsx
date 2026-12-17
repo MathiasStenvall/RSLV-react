@@ -35,6 +35,7 @@ function Exercises() {
             return (
                     <div className={styles.selectedExercise}>
                         <h2 className="gold">{selectedExercise.name.toUpperCase()}</h2>
+                        <p>Id: {selectedExercise.id}</p>
                         <p>Body part: {selectedExercise.bodyParts[0].bodyPart}</p>
                         <p>Target muscle: {selectedExercise.targetMuscles[0].targetMuscle}</p>
                         <img src={selectedExercise.gifUrl} alt={selectedExercise.name} />
