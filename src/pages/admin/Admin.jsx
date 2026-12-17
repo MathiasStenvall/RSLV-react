@@ -1,6 +1,6 @@
 import { useState } from "react";
 import styles from "./Admin.module.css"
-import CreateExercise from "../../components/createExercise/createExercise";
+import CreateExercise from "../../components/createExercise/CreateExercise";
 import DeleteExercise from "../../components/deleteExercise/DeleteExercise";
 
     
