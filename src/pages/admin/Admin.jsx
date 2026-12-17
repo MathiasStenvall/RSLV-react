@@ -1,12 +1,13 @@
 import { useState } from "react";
 import styles from "./Admin.module.css"
 import CreateExercise from "../../components/createExercise/createExercise";
+import DeleteExercise from "../../components/deleteExercise/DeleteExercise";
 
     
 
 function Admin(){
-    const [showCreateForm, setShowCreateForm] = useState(false);
     const [successMessage, setSuccessMessage] = useState("")
+    const [activeForm, setActiveForm] = useState(null)
 
     return (
         <div>
@@ -19,7 +20,7 @@ function Admin(){
                     </p>
                     <br />
                     <button type="button" onClick={() => {
-                                setShowCreateForm(!showCreateForm)
+                                setActiveForm(activeForm === "create" ? null : "create")
                                 setSuccessMessage("")}}>Create</button>
                 </div>
         
@@ -36,12 +37,22 @@ function Admin(){
                                 Once confirmed, this action cannot be reverted.
                     </p>
                     <br />
-                    <button type="button">Delete</button>
+                    <button type="button" onClick={() => {
+                        setActiveForm(activeForm === "delete" ? null : "delete")
+                        setSuccessMessage("")
+                    }}>Delete</button>
                 </div>
             </div>
-            {showCreateForm && (
+            {activeForm === "create" && (
                 <CreateExercise onSuccess={(message) => {
-                    setShowCreateForm(false)
+                    setActiveForm(null)
+                    setSuccessMessage(message)
+                }}/>
+            )}
+
+            {activeForm === "delete" && (
+                <DeleteExercise onSuccess={(message) => {
+                    setActiveForm(null)
                     setSuccessMessage(message)
                 }}/>
             )}
