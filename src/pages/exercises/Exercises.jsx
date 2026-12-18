@@ -57,7 +57,7 @@ function Exercises() {
                             setPage(1)
                             setPageInput("")}}>Reset</button>
                         <input className={styles.pagination} type="number" min={1} placeholder={page} value={pageInput}
-                            onChange={i => setPageInput(i.target.value)}/>
+                            onChange={i => setPageInput(i.target.value)} autoFocus/>
                         <button type="submit">Find</button>
                         <button type="button" onClick={() => {setPage(page + 1); setPageInput("")}}>Next &gt;</button>
                     </form>

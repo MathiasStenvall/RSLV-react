@@ -1,112 +1,8 @@
 import { useState } from "react";
 import styles from "./CreateExercise.module.css"
+import {bodyPartsOptions, equipmentOptions, targetMuscleOptions} from "../../files/ExerciseOptions.js"
 
-const bodyPartsOptions = [
-        "shoulders",
-        "upper arms",
-        "lower arms",
-        "chest",
-        "back",
-        "waist",
-        "upper legs",
-        "lower legs",
-        "cardio",
-        "neck"
-    ];
-
-    const equipmentOptions = [
-        "stepmill machine",
-        "elliptical machine",
-        "trap bar",
-        "stationary bike",
-        "smith machine",
-        "EZ bar",
-        "dumbbell",
-        "rope",
-        "barbell",
-        "leverage machine",
-        "cable",
-        "bodyweight",
-        "assisted",
-        "resistance band",
-        "roller",
-        "weighted",
-        "sled machine",
-        "stability ball",
-        "bosu ball",
-        "kettlebell",
-        "suspension trainer",
-        "medicine ball",
-        "ab wheel",
-        "olympic barbell",
-        "tire",
-        "upper body ergometer",
-        "hammer",
-        "ski ergometer",
-        "towel",
-        "tennis ball"
-    ]
-
-    const targetMuscleOptions = [
-    "erector spinae",
-    "abdominals",
-    "triceps",
-    "glutes",
-    "pectorals",
-    "deltoids",
-    "latissimus dorsi",
-    "biceps",
-    "calves",
-    "cardiovascular system",
-    "quadriceps",
-    "hamstrings",
-    "abductors",
-    "upper back",
-    "forearms",
-    "serratus anterior",
-    "trapezius",
-    "adductors",
-    "levator scapulae"
-    ];
-
-const secondaryMuscleOptions = [
-    "pectorals",
-    "deltoids",
-    "hip flexors",
-    "core",
-    "quadriceps",
-    "hamstrings",
-    "calves",
-    "triceps",
-    "upper back",
-    "forearms",
-    "biceps",
-    "feet",
-    "ankles",
-    "glutes",
-    "erector spinae",
-    "trapezius",
-    "obliques",
-    "hands",
-    "wrists",
-    "back",
-    "brachialis",
-    "rhomboids",
-    "rear deltoids",
-    "latissimus dorsi",
-    "rotator cuff",
-    "wrist flexors",
-    "grip muscles",
-    "ankle stabilizers",
-    "soleus",
-    "adductors",
-    "wrist extensors",
-    "abdominals",
-    "sternocleidomastoid",
-    "tibialis anterior"
-    ];
-
-    function CreateExercise({ onSuccess }){
+function CreateExercise({ onSuccess }){
 
     const [name, setName] = useState("")
     const [gifUrl, setGifUrl] = useState("")
@@ -174,7 +70,7 @@ const secondaryMuscleOptions = [
                     <h2 className="gold">Create new exercise</h2>
                     <form onSubmit={createExercise}>
                         <label htmlFor="name" className="white">*Exercise name:</label>
-                        <input id="name" type="text" value={name} onChange={(e) => setName(e.target.value)} required/>
+                        <input id="name" type="text" value={name} onChange={(e) => setName(e.target.value)} required autoFocus/>
 
                         <label htmlFor="gif" className="white">Gif url:</label>
                         <input id="gif" type="url" value={gifUrl} onChange={(e) => setGifUrl(e.target.value)} />

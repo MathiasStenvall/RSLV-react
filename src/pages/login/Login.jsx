@@ -66,7 +66,7 @@ function Login(){
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                required/>
+                required autoFocus/>
                 <label htmlFor="password" className="white">Password</label>
                 <input 
                 id="password"

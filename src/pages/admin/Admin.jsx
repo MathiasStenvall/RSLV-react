@@ -2,8 +2,7 @@ import { useState } from "react";
 import styles from "./Admin.module.css"
 import CreateExercise from "../../components/createExercise/CreateExercise";
 import DeleteExercise from "../../components/deleteExercise/DeleteExercise";
-
-    
+import ModifyExercise from "../../components/modifyExercise/ModifyExercise";
 
 function Admin(){
     const [successMessage, setSuccessMessage] = useState("")
@@ -28,7 +27,10 @@ function Admin(){
                     <h2 className="gold">Modify exercise</h2>
                     <p>If you wish the modify an existing exercise, fill out our form to update it.</p>
                     <br />
-                    <button type="button">Modify</button>
+                    <button type="button" onClick={() => {
+                        setActiveForm(activeForm === "modify" ? null : "modify")
+                        setSuccessMessage("")
+                    }}>Modify</button>
                 </div>
         
                 <div className={styles.cardContainer}>
@@ -52,6 +54,13 @@ function Admin(){
 
             {activeForm === "delete" && (
                 <DeleteExercise onSuccess={(message) => {
+                    setActiveForm(null)
+                    setSuccessMessage(message)
+                }}/>
+            )}
+
+            {activeForm === "modify" && (
+                <ModifyExercise onSuccess={(message) => {
                     setActiveForm(null)
                     setSuccessMessage(message)
                 }}/>

@@ -101,7 +101,7 @@ function Register(){
             {error ? (<Error code={error.code} title="Registration/login failed." message={error.message} />) : null}
             <form onSubmit={submitRegistration}>
                 <label htmlFor="name" className="white">*Name</label>
-                <input id="name" type="text" value={name} onChange={(e) => setName(e.target.value)} required />
+                <input id="name" type="text" value={name} onChange={(e) => setName(e.target.value)} required autoFocus/>
 
                 <label htmlFor="age" className="white">*Age</label>
                 <input id="age" type="number" value={age} onChange={(e) => setAge(e.target.value)} required />

@@ -8,6 +8,9 @@ function DeleteExercise({ onSuccess }){
 
     async function deleteExercise(e){
         e.preventDefault()
+        if (!window.confirm(`Are you sure you want to delete exercise with id: ${id}?`)){
+            return
+        }
         setErrorMessage("")
 
         const token = localStorage.getItem("token")
@@ -38,7 +41,7 @@ function DeleteExercise({ onSuccess }){
             <h2 className="gold">Delete Exercise</h2>
             <form onSubmit={deleteExercise}>
                 <label htmlFor="exerciseId" className="white">Exercise Id:</label>
-                <input id="exerciseId" type="number" min="1" value={id} onChange={(e) => setId(e.target.value)} required />
+                <input id="exerciseId" type="number" min="1" value={id} onChange={(e) => setId(e.target.value)} required autoFocus />
                 <br />
                 <button type="submit">Delete</button>
                 {errorMessage && <p className={styles.errorMessage}>{errorMessage}</p>}
