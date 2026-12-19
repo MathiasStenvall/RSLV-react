@@ -1,6 +1,7 @@
 import { useState } from "react";
 import styles from "./CreateExercise.module.css"
 import {bodyPartsOptions, equipmentOptions, targetMuscleOptions} from "../../files/ExerciseOptions.js"
+import Error from "../error/Error.jsx";
 
 function CreateExercise({ onSuccess }){
 
@@ -112,7 +113,7 @@ function CreateExercise({ onSuccess }){
                         <textarea id="instructions" value={instructions} onChange={(e)=>setInstructions(e.target.value)} required />
                         <br />
                         <button type="submit">Create</button>
-                        {errorMessage && <p className={styles.errorMessage}>{errorMessage}</p>}
+                        {errorMessage && <Error code="Error" title="Something went wrong" message={errorMessage}/>}
                     </form>
                 </div>
             )

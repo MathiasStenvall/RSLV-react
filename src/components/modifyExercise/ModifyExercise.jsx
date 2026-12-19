@@ -1,6 +1,7 @@
 import { useState } from "react"
 import styles from "./ModifyExercise.module.css"
 import {bodyPartsOptions, equipmentOptions, targetMuscleOptions} from "../../files/ExerciseOptions.js"
+import Error from "../error/Error.jsx"
 
 function ModifyExercise({ onSuccess }){
     const [id, setId] = useState("")
@@ -105,7 +106,7 @@ function ModifyExercise({ onSuccess }){
                     }} required autoFocus/>
                 <br />
                 <button type="submit">Find</button>
-                {errorMessage && <p className={styles.errorMessage}>{errorMessage}</p>}
+                {errorMessage && <Error code="Error" title="Something went wrong" message={errorMessage}/>}
             </form>
 
             {exercise && (
@@ -159,7 +160,7 @@ function ModifyExercise({ onSuccess }){
                         <textarea id="instructions" value={instructions} onChange={(e)=>setInstructions(e.target.value)} required />
                         <br />
                         <button type="submit">Update</button>
-                        {errorMessage && <p className={styles.errorMessage}>{errorMessage}</p>}
+                        {errorMessage && <Error code="Error" title="Something went wrong" message={errorMessage}/>}
                     </form>
                 </div>
             )}

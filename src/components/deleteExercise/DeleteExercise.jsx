@@ -1,5 +1,6 @@
 import { useState } from "react";
 import styles from "./DeleteExercise.module.css"
+import Error from "../error/Error.jsx"
 
 
 function DeleteExercise({ onSuccess }){
@@ -44,7 +45,7 @@ function DeleteExercise({ onSuccess }){
                 <input id="exerciseId" type="number" min="1" value={id} onChange={(e) => setId(e.target.value)} required autoFocus />
                 <br />
                 <button type="submit">Delete</button>
-                {errorMessage && <p className={styles.errorMessage}>{errorMessage}</p>}
+                {errorMessage && <Error code="Error" title="Something went wrong" message={errorMessage}/>}
             </form>
         </div>
     )
