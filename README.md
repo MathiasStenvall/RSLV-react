@@ -1,16 +1,54 @@
-# React + Vite
+# RSLV
+This is the frontend part to the RSLV application, a fitness platform built with React.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Vision
+The vision was to create a minimalistic website with a defined style, to avoid unnecessary complexity while maintaining a visual identity.
 
-Currently, two official plugins are available:
+## Setup
+This project is built using Vite and includes a CI/CD pipeline for automated deployment.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Technologies
+The frontend is built using the following technologies:
 
-## React Compiler
+  - React
+  - Vite
+  - React Router
+  - JavaScript
+  - HTML
+  - CSS (Modules)
+  - Lucide React
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Structure
+This project is divided into three main folders:
 
-## Expanding the ESLint configuration
+  - Components: Contain reusable elements used throughout the pages.
+  - Pages: Represent the applications's routes. They define the structure of each page and contain the relevant components.
+  - Files: Contain isolated data used by components, avoiding the need to pass that data through props.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Styling is divided into two layers:
+
+  - Global: Contains global variables and styling that can be reused throughout the application.
+  - Modules: Every component and page has its own CSS module, containing styling specific to that file.
+
+Most components and pages use both styling layers.
+
+## Functionality
+On RSLV you can:
+
+  - Switch between dark and light mode.
+  - Browse exercises.
+  - View statistics about the database.
+  - See the number of requests the backend has received since the last reset.
+  - Register.
+  - Login.
+  - Logout.
+
+Users with the "ADMIN" role also have access to the admin dashboard with the following functionalities:
+
+  - Add exercises to the database.
+  - Modify existing exercises.
+  - Delete existing exercises.
+
+## Deployed version
+The project is deployed to DigitalOcean.
+https://rslv.mstenvall.dk/
